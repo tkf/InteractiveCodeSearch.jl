@@ -189,8 +189,8 @@ end
 
 function parse_loc(line)
     rest, lineno = rsplit(line, ":", limit=2)
-    _, path = rsplit(rest, " at ", limit=2)
-    return String(path), parse(Int, lineno)
+    _, path = rsplit(rest, " ", limit=2)
+    return String(expanduser(path)), parse(Int, lineno)
 end
 
 function run_matcher(input)
